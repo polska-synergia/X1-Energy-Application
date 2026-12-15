@@ -7,7 +7,7 @@ Ten dokument zbiera założenia modelu referencyjnego X1 Energy, jego ograniczen
 ## Założenia modelu
 
 1. **Parametry referencyjne.** PV 1,37 MWp, BESS 5,34 MWh w 20 węzłach po 267 kWh, chemia LTO×LFP. To punkt odniesienia do obliczeń, a nie projekt wykonawczy dla konkretnej lokalizacji.
-2. **Podział ról warstw.** Warstwa LTO (Smol Power Iron) pełni rolę bufora UPS dla obciążeń krytycznych, a warstwa LFP zapewnia główną pojemność. Model nie określa podziału pojemności między warstwy.
+2. **Węzeł Dual-Core.** Jeden węzeł to platforma 135 kW / 267 kWh: rdzeń LFP 135 kW / 261 kWh oraz bufor LTO Smol Power Iron 6 kW / 6 kWh (0 ms, 30 000 cykli). Podział pojemności użytecznej rdzenia LFP zależy od funkcji nadrzędnych EMS: w obiekcie przemysłowym C&I priorytetem jest zabezpieczenie urządzeń krytycznych (SoC slicing 20/50/30%), a w spółdzielni energetycznej REC/CEC EMS najpierw zabezpiecza autokonsumpcję powyżej ustawowego progu 70% i pojemność elastyczną (rezydualną) na usługi dodatkowe.
 3. **Autokonsumpcja 71%.** Wartość założona w modelu. Rzeczywisty poziom zależy od profili produkcji i zużycia, pojemności magazynu i strategii sterowania.
 4. **Skalowanie węzłami.** Pojemność rośnie liniowo z liczbą węzłów po 267 kWh. Autokonsumpcja i korzyści nie rosną liniowo — wymagają symulacji na profilach godzinowych.
 5. **Gotowość sieciowa.** Koncepcja zakłada zastosowania VPP i Smart Grid, ale nie określa interfejsów sterowania, telemetrii ani warunków rynkowych.
@@ -15,9 +15,7 @@ Ten dokument zbiera założenia modelu referencyjnego X1 Energy, jego ograniczen
 ## Ograniczenia modelu
 
 - Brak danych pomiarowych z rzeczywistej instalacji — wszystkie wartości są projektowe.
-- Brak mocy ładowania i rozładowania (kW) węzłów i całego systemu, więc nie da się jeszcze ocenić szybkości reakcji ani usług sieciowych.
 - Brak sprawności cyklu, głębokości rozładowania (DoD) i degradacji ogniw w czasie.
-- Brak określonego czasu podtrzymania obciążeń krytycznych przez warstwę LTO.
 - Brak kosztów inwestycyjnych i eksploatacyjnych oraz analizy ekonomicznej.
 - Odniesienie autokonsumpcji do art. 38a ustawy o odnawialnych źródłach energii wymaga potwierdzenia prawnego i technicznego dla konkretnego wdrożenia.
 - Dokumentacja nie jest schematem elektrycznym ani projektem wykonawczym i nie zastępuje uzgodnień z operatorem sieci.
@@ -27,8 +25,7 @@ Ten dokument zbiera założenia modelu referencyjnego X1 Energy, jego ograniczen
 ### Techniczne
 
 - Jakie są profile godzinowe produkcji PV i zapotrzebowania dla wybranej lokalizacji?
-- Jaki podział pojemności między LTO i LFP wynika z listy obciążeń krytycznych i wymaganego czasu podtrzymania?
-- Jakie moce ładowania i rozładowania mają węzły i cały system?
+- Jaki finalny podział pojemności użytecznej rdzenia LFP ustali EMS dla profilu obiektu (C&I albo REC/CEC)?
 - Jakie sprawności, DoD i degradację przyjmujemy dla obu chemii ogniw?
 - Jak wygląda sterowanie magazynem i telemetria węzłów?
 
