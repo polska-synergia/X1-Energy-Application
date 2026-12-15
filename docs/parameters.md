@@ -11,7 +11,10 @@ Ten dokument zbiera parametry liczbowe modelu referencyjnego X1 Energy w jednym 
 | Moc instalacji PV | P_PV | 1,37 | MWp | Moc szczytowa lokalnej instalacji fotowoltaicznej |
 | Pojemność magazynu BESS | E_BESS | 5,34 | MWh | Łączna pojemność modelu referencyjnego |
 | Liczba węzłów BESS | N | 20 | szt. | Architektura rozproszona |
-| Pojemność jednego węzła | E_node | 267 | kWh | 20 × 267 kWh = 5 340 kWh = 5,34 MWh |
+| Pojemność jednego węzła | E_node | 267 | kWh | Węzeł Dual-Core LTO×LFP: 261 kWh LFP + 6 kWh LTO |
+| Moc węzła (platforma) | P_node | 135 | kW | Moc rdzenia LFP; bufor LTO ma osobną moc 6 kW |
+| Rdzeń LFP | — | 135 kW / 261 kWh | — | Główny blok pojemnościowy węzła |
+| Bufor LTO | — | 6 kW / 6 kWh | — | Smol Power Iron, 48 V DC, przejście 0 ms, 30 000 cykli |
 | Chemia magazynu | — | LTO×LFP | — | Warstwa LTO (UPS) + warstwa LFP (pojemnościowa) |
 | Autokonsumpcja | — | 71 | % | Założenie modelu, patrz niżej |
 
@@ -47,14 +50,20 @@ Pojemność rośnie liniowo z liczbą węzłów o pojemności 267 kWh:
 
 Tabela pokazuje wyłącznie skalowanie pojemności. Nie oznacza, że autokonsumpcja rośnie proporcjonalnie — jej zależność od pojemności jest nieliniowa i wymaga symulacji na profilach godzinowych.
 
+## Podział pojemności a profil EMS
+
+Jeden węzeł to platforma Dual-Core: rdzeń LFP 135 kW / 261 kWh oraz bufor LTO 6 kW / 6 kWh, razem 267 kWh. Dla 20 węzłów daje to 5 220 kWh LFP i 120 kWh LTO. Mocy rdzenia i bufora nie sumuje się do jednej mocy dyspozycyjnej: 135 kW to moc platformy, a 6 kW LTO obsługuje obciążenia krytyczne jako bufor UPS.
+
+Podział pojemności użytecznej rdzenia LFP (SoC slicing) zależy od funkcji nadrzędnych EMS i profilu obiektu:
+
+- **Obiekt przemysłowy C&I** — priorytetem jest zabezpieczenie wszystkich urządzeń krytycznych; podział: warstwa awaryjna 20% (52,2 kWh na węzeł), usług regulacyjnych 50% (130,5 kWh), arbitrażu i autokonsumpcji 30% (78,3 kWh).
+- **Spółdzielnia energetyczna REC/CEC** — EMS najpierw zabezpiecza autokonsumpcję powyżej ustawowego progu 70%, a dodatkowo pojemność elastyczną (rezydualną) na usługi dodatkowe i dodatkowy przychód członków społeczności. Procentowy podział wynika z priorytetów EMS i profili obiektu, a nie ze stałej proporcji.
+
 ## Czego parametry nie określają
 
 Obecny model nie podaje między innymi:
 
-- podziału pojemności 5,34 MWh między warstwy LTO i LFP,
-- mocy ładowania i rozładowania (kW) węzłów ani całego systemu,
 - sprawności cyklu, głębokości rozładowania i degradacji ogniw,
-- czasu podtrzymania obciążeń krytycznych przez warstwę LTO,
 - kosztów inwestycyjnych i eksploatacyjnych.
 
 Braki te są świadome na etapie koncepcji. Uzupełnienie ich wymaga założeń projektowych dla konkretnej lokalizacji i walidacji w pilotażu; listę kwestii otwartych zbiera [`assumptions.md`](assumptions.md) *(planowane)*.
