@@ -1,0 +1,18 @@
+{
+  "model": "X1 Energy reference model",
+  "status": "concept; reference model, not a deployed installation; parameters require pilot validation",
+  "source_of_truth": "docs/parameters.md",
+  "parameters": [
+    {"parameter": "pv_capacity", "symbol": "P_PV", "value": 1.37, "unit": "MWp", "notes": "Peak capacity of the local PV installation"},
+    {"parameter": "bess_capacity", "symbol": "E_BESS", "value": 5.34, "unit": "MWh", "notes": "Total capacity of the reference model"},
+    {"parameter": "bess_nodes", "symbol": "N", "value": 20, "unit": "pcs", "notes": "Distributed architecture"},
+    {"parameter": "node_capacity", "symbol": "E_node", "value": 267, "unit": "kWh", "notes": "20 x 267 kWh = 5340 kWh = 5.34 MWh"},
+    {"parameter": "storage_chemistry", "symbol": null, "value": "LTOxLFP", "unit": null, "notes": "LTO layer (UPS) + LFP layer (capacity)"},
+    {"parameter": "self_consumption", "symbol": null, "value": 71, "unit": "%", "notes": "Model assumption; reference to Art. 38a of the Polish Renewable Energy Act requires confirmation for a specific deployment"}
+  ],
+  "derived_parameters": [
+    {"parameter": "capacity_to_pv_ratio", "value": 3.9, "unit": "MWh/MWp", "notes": "Approximate; 5.34 MWh / 1.37 MWp"},
+    {"parameter": "charge_time_at_full_pv_power", "value": 3.9, "unit": "h", "notes": "Approximate; constant peak PV power, losses and concurrent consumption ignored"},
+    {"parameter": "node_share_of_capacity", "value": 5, "unit": "%", "notes": "1 / 20 nodes"}
+  ]
+}
