@@ -79,3 +79,13 @@ python3 tools/validate_configuration.py
 ```
 
 Bez argumentów waliduje wszystkie pliki JSON w `data/configurations/`; można też podać ścieżki konkretnych konfiguracji. Testy walidatora: `tools/test_validate_configuration.py`.
+
+## Eksport CSV
+
+Zestawienie presetów w formie tabeli: `data/configurations.csv` (jeden wiersz na preset). Plik jest generowany z presetów JSON i nie należy go edytować ręcznie:
+
+```bash
+python3 tools/export_configurations_csv.py
+```
+
+Skrypt najpierw waliduje każdy preset walidatorem z etapu 2 i przerywa eksport, jeśli którykolwiek preset jest niespójny.

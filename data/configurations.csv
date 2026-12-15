@@ -1,0 +1,4 @@
+configuration,ems_profile,nodes,pv_capacity_mwp,node_power_kw,node_capacity_kwh,lfp_power_kw,lfp_capacity_kwh,lto_power_kw,lto_capacity_kwh,total_capacity_kwh,self_consumption_percent,self_consumption_floor_percent,status
+pilot-small,energy_community_rec_cec,5,0.3425,135,267,675,1305,30,30,1335,,70,reference model; requires pilot validation
+reference,industrial_ci,20,1.37,135,267,2700,5220,120,120,5340,71,,reference model; requires pilot validation
+community-large,energy_community_rec_cec,30,2.055,135,267,4050,7830,180,180,8010,,70,reference model; requires pilot validation
