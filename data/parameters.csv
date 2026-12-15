@@ -1,0 +1,10 @@
+parameter,symbol,value,unit,notes
+pv_capacity,P_PV,1.37,MWp,Peak capacity of the local PV installation
+bess_capacity,E_BESS,5.34,MWh,Total capacity of the reference model
+bess_nodes,N,20,pcs,Distributed architecture
+node_capacity,E_node,267,kWh,20 x 267 kWh = 5340 kWh = 5.34 MWh
+storage_chemistry,,LTOxLFP,,LTO layer (UPS) + LFP layer (capacity)
+self_consumption,,71,%,Model assumption; reference to Art. 38a of the Polish Renewable Energy Act requires confirmation for a specific deployment
+capacity_to_pv_ratio,,3.9,MWh/MWp,Approximate; 5.34 MWh / 1.37 MWp
+charge_time_at_full_pv_power,,3.9,h,"Approximate; constant peak PV power, losses and concurrent consumption ignored"
+node_share_of_capacity,,5,%,1 / 20 nodes
