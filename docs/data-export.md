@@ -23,6 +23,6 @@ Skrypt `tools/export_parameters.py` generuje `data/parameters.csv` z JSON-a i sp
 
 ## Zawartość eksportu
 
-Parametry podstawowe: moc PV (1,37 MWp), pojemność BESS (5,34 MWh), liczba węzłów (20), pojemność węzła (267 kWh), chemia LTO×LFP oraz autokonsumpcja 71% jako założenie modelu. Parametry pochodne: stosunek pojemności do mocy PV (ok. 3,9 MWh/MWp), orientacyjny czas ładowania pełną mocą PV (ok. 3,9 h) i udział jednego węzła (5%).
+Parametry podstawowe: moc PV (1,37 MWp), pojemność BESS (5,34 MWh), liczba węzłów (20), węzeł Dual-Core 135 kW / 267 kWh (rdzeń LFP 135 kW / 261 kWh, bufor LTO 6 kW / 6 kWh), SoC slicing profilu przemysłowego C&I 20/50/30%, próg autokonsumpcji REC/CEC 70% oraz autokonsumpcja 71% jako założenie modelu. Podział pojemności użytecznej zależy od profilu EMS: w C&I priorytetem jest zabezpieczenie urządzeń krytycznych, a w REC/CEC autokonsumpcja powyżej 70% i pojemność rezydualna na usługi dodatkowe. Parametry pochodne: stosunek pojemności do mocy PV (ok. 3,9 MWh/MWp), orientacyjny czas ładowania pełną mocą PV (ok. 3,9 h) i udział jednego węzła (5%).
 
 Autokonsumpcja 71% jest założeniem modelu; jej odniesienie do art. 38a ustawy o odnawialnych źródłach energii wymaga potwierdzenia dla konkretnego wdrożenia.
