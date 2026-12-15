@@ -1,0 +1,63 @@
+{
+  "configuration": "pilot-small",
+  "status": "reference model; requires pilot validation",
+  "canonical_source": "https://x1-energy-system-architecture.netlify.app/",
+  "pv": {
+    "capacity_mwp": 0.3425
+  },
+  "node_type": "x1-energy-dual-core-lto-lfp-cloud-vpp",
+  "ems_profile": "energy_community_rec_cec",
+  "nodes": 5,
+  "node": {
+    "rated_power_kw": 135,
+    "capacity_kwh": 267,
+    "lfp_core": {
+      "power_kw": 135,
+      "capacity_kwh": 261,
+      "soc_slicing": {
+        "profile": "energy_community_rec_cec",
+        "emergency_percent": null,
+        "grid_services_percent": null,
+        "market_percent": null,
+        "note": "EMS secures self-consumption above 70% first, then residual flexible capacity; percentage split determined per site"
+      }
+    },
+    "lto_buffer": {
+      "power_kw": 6,
+      "capacity_kwh": 6,
+      "transition_ms": 0,
+      "cycles": 30000
+    },
+    "ems_levels": [
+      "cloud_vpp",
+      "site_ems_scada",
+      "edge_control_cabinet"
+    ]
+  },
+  "totals": {
+    "lfp_power_kw": 675,
+    "lfp_capacity_kwh": 1305,
+    "lto_power_kw": 30,
+    "lto_capacity_kwh": 30,
+    "capacity_kwh": 1335
+  },
+  "assumptions": {
+    "self_consumption_floor_percent": 70
+  },
+  "ems_profiles": {
+    "industrial_ci": {
+      "priority": "protect_all_critical_loads",
+      "soc_slicing_percent": {
+        "emergency": 20,
+        "grid_services": 50,
+        "market": 30
+      }
+    },
+    "energy_community_rec_cec": {
+      "priority": "self_consumption_above_70_percent_then_residual_flexibility",
+      "self_consumption_floor_percent": 70,
+      "residual_flexibility": "ancillary services and additional revenue for community members",
+      "soc_slicing_percent": null
+    }
+  }
+}
