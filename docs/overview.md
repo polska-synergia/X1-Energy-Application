@@ -17,13 +17,15 @@ Jedna technologia magazynowania nie zawsze dobrze odpowiada na wszystkie te potr
 
 ## Rozwiązanie w skrócie
 
-- **Warstwa LTO** — ogniwa Smol Power Iron LTO tworzą bufor UPS dla obciążeń krytycznych.
-- **Warstwa LFP** — moduły LFP zapewniają główną pojemność magazynu energii.
+- **Rdzeń LFP** — 135 kW / 261 kWh na węzeł; zapewnia główną pojemność magazynu energii.
+- **Bufor LTO** — Smol Power Iron 6 kW / 6 kWh na węzeł, czas przejścia 0 ms; tworzy bufor UPS dla obciążeń krytycznych.
+
+Jeden węzeł to zintegrowana platforma **X1 Energy Dual-Core LTO×LFP & Cloud VPP** o parametrach 135 kW / 267 kWh. Podział pojemności użytecznej rdzenia LFP zależy od profilu EMS: w obiekcie przemysłowym C&I priorytetem jest zabezpieczenie urządzeń krytycznych, a w spółdzielni energetycznej REC/CEC EMS najpierw zabezpiecza autokonsumpcję powyżej ustawowego progu 70% oraz pojemność elastyczną (rezydualną) na usługi dodatkowe.
 - **Architektura rozproszona** — model referencyjny zakłada 20 węzłów BESS.
 - **Współpraca z PV** — magazyn jest projektowany z myślą o wysokiej autokonsumpcji energii z lokalnej instalacji fotowoltaicznej.
 - **Gotowość sieciowa** — koncepcja uwzględnia zastosowania VPP i Smart Grid.
 
-Szczegóły podziału ról między warstwami LTO i LFP opisze `architecture.md`, a uzasadnienie liczb — `parameters.md`.
+Szczegóły architektury węzła Dual-Core opisuje `architecture.md`, a uzasadnienie liczb — `parameters.md`.
 
 ## Parametry modelu referencyjnego
 
@@ -64,8 +66,8 @@ Repozytorium zawiera interaktywne demo i dokumentację modelu. W razie rozbieżn
 
 ## Dalsza lektura
 
-- `architecture.md` — warstwy LTO i LFP, węzły BESS i przepływy energii *(planowane)*
-- `parameters.md` — parametry referencyjne i ich uzasadnienie *(planowane)*
-- `use-cases.md` — scenariusze użycia *(planowane)*
-- `assumptions.md` — założenia, ograniczenia i pytania przed pilotażem *(planowane)*
-- `glossary.md` — słownik pojęć *(planowane)*
+- `architecture.md` — węzeł Dual-Core, EMS i przepływy energii
+- `parameters.md` — parametry referencyjne i ich uzasadnienie
+- `use-cases.md` — scenariusze użycia
+- `assumptions.md` — założenia, ograniczenia i pytania przed pilotażem
+- `glossary.md` — słownik pojęć

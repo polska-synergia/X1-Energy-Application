@@ -8,8 +8,10 @@ Ten dokument opisuje architekturę referencyjną X1 Energy: hybrydowego systemu 
 
 X1 Energy dzieli zadania magazynowania między dwie warstwy o różnych rolach:
 
-- **Warstwa LTO (bufor UPS)** — ogniwa Smol Power Iron LTO zabezpieczają obciążenia krytyczne i przejmują krótkie, pilne potrzeby energetyczne.
-- **Warstwa LFP (magazyn pojemnościowy)** — moduły LFP przechowują główną część energii i obsługują dłuższe cykle bilansowania.
+- **Rdzeń LFP (magazyn pojemnościowy)** — 135 kW / 261 kWh na węzeł; przechowuje główną część energii i obsługuje arbitraż, peak shaving, autokonsumpcję PV oraz orkiestrację VPP.
+- **Bufor LTO (UPS)** — Smol Power Iron 6 kW / 6 kWh na węzeł, 48 V DC, podwójna konwersja, czas przejścia 0 ms, 30 000 cykli; zabezpiecza obciążenia krytyczne.
+
+Jeden węzeł to zintegrowana platforma **X1 Energy Dual-Core LTO×LFP & Cloud VPP** o parametrach 135 kW / 267 kWh, opracowana dla środowisk przemysłowych i infrastruktury krytycznej. Mocy rdzenia i bufora nie sumuje się do jednej mocy dyspozycyjnej.
 
 Taki podział pozwala oddzielić funkcję niezawodności (ciągłość zasilania obciążeń krytycznych) od funkcji pojemnościowej (przesuwanie energii z PV w czasie i bilansowanie społeczności).
 
@@ -18,8 +20,9 @@ Taki podział pozwala oddzielić funkcję niezawodności (ciągłość zasilania
 | Element | Rola w modelu referencyjnym |
 |---|---|
 | Instalacja PV | Lokalne źródło energii, 1,37 MWp w modelu referencyjnym |
-| Warstwa LTO | Bufor UPS dla obciążeń krytycznych (Smol Power Iron LTO) |
-| Warstwa LFP | Główna pojemność magazynu energii |
+| Rdzeń LFP | 135 kW / 261 kWh na węzeł; główna pojemność magazynu |
+| Bufor LTO | 6 kW / 6 kWh na węzeł; UPS dla obciążeń krytycznych (Smol Power Iron) |
+| EMS | Trójpoziomowy: Cloud VPP Platform, Site EMS / Local SCADA, Edge Control Cabinet |
 | Węzły BESS | 20 rozproszonych węzłów po 267 kWh, łącznie 5,34 MWh |
 | Odbiorcy | Społeczność energetyczna / kompleks mieszkaniowy, w tym obciążenia krytyczne |
 | Sieć i usługi | Współpraca z siecią, zastosowania VPP i Smart Grid |
@@ -73,7 +76,7 @@ Modułowa konfiguracja węzłów jest planowanym rozwinięciem projektu (zob. `R
 ## Co wymaga walidacji przed pilotażem
 
 - Rzeczywiste profile produkcji PV i zapotrzebowania odbiorców dla wybranej lokalizacji.
-- Podział pojemności między warstwy LTO i LFP oraz wymagany czas podtrzymania obciążeń krytycznych.
+- Finalny podział pojemności użytecznej rdzenia LFP dla profilu obiektu: w C&I priorytetem jest zabezpieczenie urządzeń krytycznych (SoC slicing 20/50/30%), a w spółdzielni energetycznej REC/CEC EMS najpierw zabezpiecza autokonsumpcję powyżej ustawowego progu 70% oraz pojemność elastyczną (rezydualną) na usługi dodatkowe.
 - Sprawności, degradacja ogniw i zachowanie systemu w cyklu rocznym.
 - Warunki przyłączenia do sieci i formalności u operatora sieci dystrybucyjnej.
 - Zasady rozliczeń społeczności energetycznej i odniesienie autokonsumpcji do art. 38a ustawy o odnawialnych źródłach energii.

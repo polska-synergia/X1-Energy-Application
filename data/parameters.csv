@@ -5,6 +5,13 @@ bess_nodes,N,20,pcs,Distributed architecture
 node_capacity,E_node,267,kWh,20 x 267 kWh = 5340 kWh = 5.34 MWh
 storage_chemistry,,LTOxLFP,,LTO layer (UPS) + LFP layer (capacity)
 self_consumption,,71,%,Model assumption; reference to Art. 38a of the Polish Renewable Energy Act requires confirmation for a specific deployment
+node_power,P_node,135,kW,Dual-Core platform power (LFP core); LTO buffer rated separately
+lfp_core_power,,135,kW,Per node
+lfp_core_capacity,,261,kWh,Per node
+lto_buffer_power,,6,kW,"Per node; Smol Power Iron UPS buffer, 0 ms transition"
+lto_buffer_capacity,,6,kWh,Per node; 30000 cycles
+soc_slicing_industrial_ci,,20/50/30,%,Emergency/grid services/market split of LFP capacity for industrial C&I profile
+self_consumption_floor_rec_cec,,70,%,Statutory threshold; EMS secures self-consumption above it plus residual flexible capacity in REC/CEC profile
 capacity_to_pv_ratio,,3.9,MWh/MWp,Approximate; 5.34 MWh / 1.37 MWp
 charge_time_at_full_pv_power,,3.9,h,"Approximate; constant peak PV power, losses and concurrent consumption ignored"
 node_share_of_capacity,,5,%,1 / 20 nodes

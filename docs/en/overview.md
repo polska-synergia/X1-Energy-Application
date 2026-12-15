@@ -19,8 +19,10 @@ A single storage technology does not always serve all of these needs well. X1 En
 
 ## The solution in brief
 
-- **LTO layer** — Smol Power Iron LTO cells form the UPS buffer for critical loads.
-- **LFP layer** — LFP modules provide the main energy storage capacity.
+- **LFP core** — 135 kW / 261 kWh per node; provides the main energy storage capacity.
+- **LTO buffer** — Smol Power Iron 6 kW / 6 kWh per node, 0 ms transition; forms the UPS buffer for critical loads.
+
+One node is the integrated **X1 Energy Dual-Core LTO×LFP & Cloud VPP** platform rated 135 kW / 267 kWh. How the usable LFP capacity is split depends on the EMS profile: industrial C&I sites prioritise protecting critical equipment, while energy communities (REC/CEC) first secure self-consumption above the statutory 70% threshold plus residual flexible capacity for ancillary services.
 - **Distributed architecture** — the reference model assumes 20 BESS nodes.
 - **PV cooperation** — the storage is designed for high self-consumption of energy from a local PV installation.
 - **Grid readiness** — the concept accounts for VPP and Smart Grid applications.
