@@ -37,7 +37,7 @@ Ten dokument opisuje główne scenariusze zastosowania X1 Energy: hybrydowego sy
 - 20 węzłów BESS w modelu referencyjnym tworzy rozproszony zasób magazynowy o łącznej pojemności 5,34 MWh.
 - Podział na warstwy pozwala oddzielić pojemność dysponowaną do usług sieciowych (LFP) od rezerwy bezpieczeństwa obciążeń krytycznych (LTO).
 
-**Wymagania wstępne.** Moc ładowania i rozładowania węzłów, interfejs sterowania i telemetrii, zasady rynku elastyczności oraz warunki przyłączenia. Model referencyjny nie określa jeszcze mocy ani interfejsów — to kwestie do doprecyzowania przed pilotażem, patrz [`assumptions.md`](assumptions.md).
+**Wymagania wstępne.** Interfejs sterowania i telemetrii, zasady rynku elastyczności oraz warunki przyłączenia. Moc węzła Dual-Core jest określona (rdzeń LFP 135 kW, bufor LTO 6 kW); interfejsy i warunki rynkowe wymagają doprecyzowania przed pilotażem, patrz [`assumptions.md`](assumptions.md).
 
 ## 4. Smart Grid i współpraca z siecią
 
@@ -56,7 +56,7 @@ Ten dokument opisuje główne scenariusze zastosowania X1 Energy: hybrydowego sy
 |---|---|---|---|
 | Społeczność energetyczna | Autokonsumpcja i bilansowanie lokalne | LFP | Profile produkcji i zużycia, zasady rozliczeń |
 | Kompleks mieszkaniowy | Niższy pobór z sieci, zasilanie krytyczne | LTO + LFP | Audyt obiektu, lista obciążeń krytycznych |
-| VPP | Elastyczność dla sieci | LFP (dysponowana) | Moc węzłów, sterowanie, rynek elastyczności |
+| VPP | Elastyczność dla sieci | LFP (dysponowana) | Sterowanie, rynek elastyczności |
 | Smart Grid | Lokalne bilansowanie nadwyżek PV | LFP | Uzgodnienia z OSD |
 
 ## Droga od scenariusza do pilotażu
