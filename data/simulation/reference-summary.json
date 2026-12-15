@@ -1,0 +1,29 @@
+{
+  "configuration": "reference",
+  "ems_profile": "industrial_ci",
+  "nodes": 20,
+  "hours": 8760,
+  "assumptions": {
+    "round_trip_efficiency": 0.9,
+    "soc_range_percent": [
+      10.0,
+      95.0
+    ],
+    "profiles": "synthetic unless --profile-csv supplied",
+    "price_valuation": "none in this stage; future source: TGE day-ahead (RDN)"
+  },
+  "pv_energy_kwh": 2030495.7,
+  "demand_energy_kwh": 3489107.8,
+  "grid_import_kwh": 1596844.1,
+  "grid_export_kwh": 86536.0,
+  "charged_kwh": 531815.2,
+  "discharged_kwh": 480119.4,
+  "self_consumption_percent": 95.74,
+  "self_consumption_floor_percent": null,
+  "peak_demand_kw": 725.7,
+  "peak_grid_import_kw": 725.7,
+  "peak_shaving_kw": 0.0,
+  "average_residual_flexibility_kwh": 719.8,
+  "equivalent_full_cycles": 91.98,
+  "status": "reference model simulation; requires pilot validation"
+}

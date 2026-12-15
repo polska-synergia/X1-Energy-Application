@@ -1,0 +1,29 @@
+{
+  "configuration": "pilot-small",
+  "ems_profile": "energy_community_rec_cec",
+  "nodes": 5,
+  "hours": 8760,
+  "assumptions": {
+    "round_trip_efficiency": 0.9,
+    "soc_range_percent": [
+      10.0,
+      95.0
+    ],
+    "profiles": "synthetic unless --profile-csv supplied",
+    "price_valuation": "none in this stage; future source: TGE day-ahead (RDN)"
+  },
+  "pv_energy_kwh": 507623.9,
+  "demand_energy_kwh": 585642.8,
+  "grid_import_kwh": 183748.2,
+  "grid_export_kwh": 86582.0,
+  "charged_kwh": 196424.8,
+  "discharged_kwh": 177277.5,
+  "self_consumption_percent": 82.94,
+  "self_consumption_floor_percent": 70,
+  "peak_demand_kw": 141.3,
+  "peak_grid_import_kw": 141.3,
+  "peak_shaving_kw": 0.0,
+  "average_residual_flexibility_kwh": 392.6,
+  "equivalent_full_cycles": 135.84,
+  "status": "reference model simulation; requires pilot validation"
+}
