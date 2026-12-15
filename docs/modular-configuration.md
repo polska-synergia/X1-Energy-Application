@@ -62,4 +62,10 @@ Pola główne:
 - profil REC/CEC deklaruje próg autokonsumpcji powyżej 70% i pojemność rezydualną,
 - preset `reference` jest zgodny z [`parameters.md`](parameters.md) i `data/parameters.json`.
 
-Automatyczny walidator tych reguł jest kolejnym etapem prac nad modułową konfiguracją (zgłoszenie #3).
+Reguły sprawdza walidator `tools/validate_configuration.py`:
+
+```bash
+python3 tools/validate_configuration.py
+```
+
+Bez argumentów waliduje wszystkie pliki JSON w `data/configurations/`; można też podać ścieżki konkretnych konfiguracji. Testy walidatora: `tools/test_validate_configuration.py`.
