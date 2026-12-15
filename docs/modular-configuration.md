@@ -52,6 +52,16 @@ Pola główne:
 | `assumptions` | Założenia modelu, np. autokonsumpcja 71% |
 | `ems_profiles` | Definicje profili EMS i ich priorytetów |
 
+## Presety
+
+| Preset | Węzły | Profil EMS | PV | LFP | LTO | Pojemność łączna |
+|---|---:|---|---:|---:|---:|---:|
+| `pilot-small` | 5 | REC/CEC | 0,3425 MWp | 675 kW / 1 305 kWh | 30 kW / 30 kWh | 1 335 kWh |
+| `reference` | 20 | C&I | 1,37 MWp | 2 700 kW / 5 220 kWh | 120 kW / 120 kWh | 5 340 kWh |
+| `community-large` | 30 | REC/CEC | 2,055 MWp | 4 050 kW / 7 830 kWh | 180 kW / 180 kWh | 8 010 kWh |
+
+Moc PV presetów skaluje się proporcjonalnie do liczby węzłów względem modelu referencyjnego. Presety REC/CEC deklarują próg autokonsumpcji 70% i pojemność rezydualną; procentowy podział warstw ustala EMS dla konkretnego obiektu, więc w presetach pozostaje `null`. Skalowanie pojemności nie oznacza proporcjonalnej zmiany autokonsumpcji ani dostępności usług sieciowych.
+
 ## Reguły spójności
 
 - `nodes × 261 kWh = totals.lfp_capacity_kwh`,
