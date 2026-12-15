@@ -13,7 +13,10 @@ This document collects the numerical parameters of the X1 Energy reference model
 | PV capacity | P_PV | 1.37 | MWp | Peak capacity of the local PV installation |
 | BESS capacity | E_BESS | 5.34 | MWh | Total capacity of the reference model |
 | Number of BESS nodes | N | 20 | pcs | Distributed architecture |
-| Capacity per node | E_node | 267 | kWh | 20 × 267 kWh = 5,340 kWh = 5.34 MWh |
+| Capacity per node | E_node | 267 | kWh | Dual-Core LTO×LFP node: 261 kWh LFP + 6 kWh LTO |
+| Node power (platform) | P_node | 135 | kW | LFP core power; the LTO buffer has a separate 6 kW rating |
+| LFP core | — | 135 kW / 261 kWh | — | Main capacity block of the node |
+| LTO buffer | — | 6 kW / 6 kWh | — | Smol Power Iron, 48 V DC, 0 ms transition, 30,000 cycles |
 | Storage chemistry | — | LTO×LFP | — | LTO layer (UPS) + LFP layer (capacity) |
 | Self-consumption | — | 71 | % | Model assumption, see below |
 
@@ -49,14 +52,20 @@ Capacity grows linearly with the number of 267 kWh nodes:
 
 The table shows capacity scaling only. It does not imply that self-consumption grows proportionally — its dependence on capacity is non-linear and requires simulation on hourly profiles.
 
+## Capacity split and the EMS profile
+
+One node is a Dual-Core platform: an LFP core of 135 kW / 261 kWh and an LTO buffer of 6 kW / 6 kWh, 267 kWh in total. For 20 nodes this gives 5,220 kWh of LFP and 120 kWh of LTO. Core and buffer power are not summed into a single dispatchable rating: 135 kW is the platform power, while the 6 kW LTO buffer serves critical loads as a UPS.
+
+How the usable LFP capacity is split (SoC slicing) depends on the higher-level EMS functions and the site profile:
+
+- **Industrial C&I site** — the priority is protecting all critical equipment; split: emergency layer 20% (52.2 kWh per node), grid services 50% (130.5 kWh), arbitrage and self-consumption 30% (78.3 kWh).
+- **Energy community REC/CEC** — the EMS first secures self-consumption above the statutory 70% threshold, plus residual flexible capacity for ancillary services and additional revenue for community members. The percentage split follows EMS priorities and site profiles, not a fixed ratio.
+
 ## What the parameters do not specify
 
 The current model does not specify, among other things:
 
-- the split of the 5.34 MWh capacity between the LTO and LFP layers,
-- charge and discharge power (kW) of the nodes or the whole system,
 - round-trip efficiency, depth of discharge, and cell degradation,
-- how long the LTO layer can support critical loads,
 - investment and operating costs.
 
 These gaps are deliberate at the concept stage. Filling them requires design assumptions for a concrete location and validation in a pilot; open questions are collected in [`../assumptions.md`](../assumptions.md) (Polish).
